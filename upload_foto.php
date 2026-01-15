@@ -30,7 +30,7 @@ function upload_foto($File){
 
 	// Check if $uploadOk is set to 0 by an error
 	if ($uploadOk == 0) {
-		$message .= "Sorry, your file was not uploaded. ";
+		$message .= "Sorry, your file was idt uploaded. ";
 		$hasil['status'] = false; 
 	}else{
 				//if everything is ok, try to upload file

@@ -19,8 +19,8 @@
             <table class="table table-hover">
                 <thead class="table-dark">
                     <tr>
-                        <th>No</th>
-                        <th class="w-25">Judul</th>
+                        <th>id</th>
+                        <th class="w-25">Deskripsi</th>
                         <th class="w-50">Isi</th>
                         <th class="w-50">Gambar</th>
                         <th class="w-25">Aksi</th>
@@ -41,16 +41,16 @@
                 <form method="post" action="" enctype="multipart/form-data">
                 <div class="modal-body">
                     <div class="mb-3">
-						<label for="judul" class="form-label">Judul</label>
-                        <input type="text" class="form-control" name="judul" placeholder="Tuliskan Judul Artikel" required>
+						<label for="Deskripsi" class="form-label">Deskripsi</label>
+                        <input type="text" class="form-control" name="Deskripsi" placeholder="Tuliskan Deskripsi Artikel" required>
                     </div>
                     <div class="mb-3">
                         <label for="isi">Isi</label>
                         <textarea class="form-control" placeholder="Tuliskan Isi Artikel" name="isi" required></textarea>
                     </div>
                     <div class="mb-3">
-                        <label for="gambar" class="form-label">Gambar</label>
-                        <input type="file" class="form-control" name="gambar">
+                        <label for="Gambar" class="form-label">Gambar</label>
+                        <input type="file" class="form-control" name="Gambar">
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -99,23 +99,23 @@ include "upload_foto.php";
 
 //jika tombol simpan diklik
 if (isset($_POST['simpan'])) {
-    $judul = $_POST['judul'];
+    $Deskripsi = $_POST['Deskripsi'];
     $isi = $_POST['isi'];
     $tanggal = date("Y-m-d H:i:s");
     $username = $_SESSION['username'];
-    $gambar = '';
-    $nama_gambar = $_FILES['gambar']['name'];
+    $Gambar = '';
+    $nama_Gambar = $_FILES['Gambar']['name'];
 
     //jika ada file baru yang dikirim  
-    if ($nama_gambar != '') {
+    if ($nama_Gambar != '') {
         //panggil function upload_foto untuk cek detail file yg diupload user
         //function ini memiliki keluaran sebuah array yang berisi status dan message
-        $cek_upload = upload_foto($_FILES["gambar"]);
+        $cek_upload = upload_foto($_FILES["Gambar"]);
 
         //cek status upload file hasilnya true/false
         if ($cek_upload['status']) {
-            //jika true maka message berisi nama file gambar
-            $gambar = $cek_upload['message'];
+            //jika true maka message berisi nama file Gambar
+            $Gambar = $cek_upload['message'];
         } else {
             //jika true maka message berisi pesan error, tampilkan dalam alert
             echo "<script>
@@ -131,31 +131,31 @@ if (isset($_POST['simpan'])) {
         //jika ada id, lakukan update data dengan id tersebut
         $id = $_POST['id'];
 
-        if ($nama_gambar == '') {
-            //jika tidak ganti gambar
-            $gambar = $_POST['gambar_lama'];
+        if ($nama_Gambar == '') {
+            //jika tidak ganti Gambar
+            $Gambar = $_POST['Gambar_lama'];
         } else {
-            //jika ganti gambar, hapus gambar lama
-            unlink("img/" . $_POST['gambar_lama']);
+            //jika ganti Gambar, hapus Gambar lama
+            unlink("img/" . $_POST['Gambar_lama']);
         }
 
         $stmt = $conn->prepare("UPDATE article 
                                 SET 
-                                judul =?,
+                                Deskripsi =?,
                                 isi =?,
-                                gambar = ?,
+                                Gambar = ?,
                                 tanggal = ?,
                                 username = ?
                                 WHERE id = ?");
 
-        $stmt->bind_param("sssssi", $judul, $isi, $gambar, $tanggal, $username, $id);
+        $stmt->bind_param("sssssi", $Deskripsi, $isi, $Gambar, $tanggal, $username, $id);
         $simpan = $stmt->execute();
     } else {
 		    //jika tidak ada id, lakukan insert data baru
-        $stmt = $conn->prepare("INSERT INTO article (judul,isi,gambar,tanggal,username)
+        $stmt = $conn->prepare("INSERT INTO article (Deskripsi,isi,Gambar,tanggal,username)
                                 VALUES (?,?,?,?,?)");
 
-        $stmt->bind_param("sssss", $judul, $isi, $gambar, $tanggal, $username);
+        $stmt->bind_param("sssss", $Deskripsi, $isi, $Gambar, $tanggal, $username);
         $simpan = $stmt->execute();
     }
 
@@ -178,11 +178,11 @@ if (isset($_POST['simpan'])) {
 //jika tombol hapus diklik
 if (isset($_POST['hapus'])) {
     $id = $_POST['id'];
-    $gambar = $_POST['gambar'];
+    $Gambar = $_POST['Gambar'];
 
-    if ($gambar != '') {
-        //hapus file gambar dari folder /img
-        unlink("img/" . $gambar);
+    if ($Gambar != '') {
+        //hapus file Gambar dari folder /img
+        unlink("img/" . $Gambar);
     }
 
     $stmt = $conn->prepare("DELETE FROM article WHERE id =?");

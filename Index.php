@@ -10,7 +10,7 @@ include "koneksi.php";
     <title>Top 5 Game In My Opinion</title>
     <link rel="icon" href="img/Niko ONESHOT.jpg"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="aidnymous">
   </head>
   <body>
     <!-- nav begin -->
@@ -89,9 +89,9 @@ include "koneksi.php";
     <!-- col begin -->
     <div class="col-md-4">
         <div class="card h-100 shadow-sm">
-          <img src="img/<?= $row["gambar"]?>" class="card-img-top" alt="...">
+          <img src="img/<?= $row["Gambar"]?>" class="card-img-top" alt="...">
           <div class="card-body">
-            <h5 class="card-title"><?= $row["judul"]?></h5>
+            <h5 class="card-title"><?= $row["Deskripsi"]?></h5>
             <p class="card-text"><?= $row["isi"]?>
             </p>
           </div>
@@ -111,58 +111,46 @@ include "koneksi.php";
     </section>
     <!-- article end --> 
     <!-- gallery begin -->
-    <section id="gallery" class="text-center p-5 bg-subtle">
-      <div class="container">
-        <h1 class="fw-bold ">Gallery</h1>
-        <div id="carouselExampleIndicators" class="carousel slide">
-          <div class="carousel-indicators">
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
-            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
-          </div>
+    <section id="gallery" class="text-center p-5 bg-danger-subtle">         
+      <h1 class="fw-bold display-4 pb-3">gallery</h1>
+        <div id="carouselExample" class="carousel slide">
+    
+    <div class="carousel-inner">
+        <?php
+        // Pastikan nama tabel benar (galeri)
+        $sql = "SELECT * FROM gallery ORDER BY tanggal DESC";
+        $hasil = $conn->query($sql);
 
-          <div class="carousel-inner">
-            <div class="carousel-item active">
-              <img src="img/clair-obscur-expedition-33-8-1920x1080-636e16d08dc7.jpg" class="d-block w-100" alt="...">
+        // Variabel penanda untuk item pertama
+        $active = true;
+
+        while ($row = $hasil->fetch_assoc()) {
+            // Logika: Jika ini putaran pertama, pakai class "active". 
+            // Jika bukan, kosongkan.
+            $status = ($active) ? "active" : "";
+        ?>
+            
+            <div class="carousel-item <?= $status ?>">
+                <img src="img/<?= $row["Gambar"] ?>" class="d-block w-100" alt="<?= $row["Deskripsi"] ?>">
             </div>
-            <div class="carousel-item">
-              <img src="img/Nine-Sols-review-6.jpg" class="d-block w-100" alt="...">
-            </div>
-            <div class="carousel-item">
-              <img src="img/hollow-knight-nintendo-switch-gd-games-99213.jpg" class="d-block w-100" alt="...">
-            </div>
-            <div class="carousel-item">
-              <img src="img/yakuza-0-gameplay-4.jpg" class="d-block w-100" alt="...">
-            </div>
-            <div class="carousel-item">
-              <img src="img/a00v0qwp4g6a1.jpg" class="d-block w-100" alt="...">
-            </div>
-          </div>
-          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-          </button>
-          <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-          </button>
-        </div>
-      </div>
+
+        <?php
+            // Set active jadi false agar Gambar kedua, ketiga, dst tidak ada class active
+            $active = false; 
+        } 
+        ?>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+    </section>
     <!-- gallery end --> 
-    <!-- footer begin -->
-    <footer class="text-center p-5">
-      <div>
-        <a href="https://www.instagram.com/devleen__/"><i class="bi bi-instagram h2 text-dark"></i></a>
-        <a href="https://wa.me/085951626434"><i class="bi bi-whatsapp h2 text-dark"></i></a>
-        <a href="https://steamcommunity.com/profiles/76561199069585790/"><i class="bi bi-steam h2 text-dark"></i></a>
-      </div>
-      <div>
-        Tadeus Lin Enrico Devlen #2025
-      </div>
-    </footer>
-    <!-- footer end -->
     <!-- Schedule Begin-->
 <section id="Schedule" class="text-center p-5">
   <div class="container">
@@ -213,8 +201,8 @@ include "koneksi.php";
         <div class="card h-100 shadow-sm">
           <i class="bi bi-film display-4 mt-3"></i>
           <div class="card-body">
-            <h5 class="card-title">Menonton</h5>
-            <p class="card-text">Menonton film yang bagus di bioskop</p>
+            <h5 class="card-title">Meidnton</h5>
+            <p class="card-text">Meidnton film yang bagus di bioskop</p>
           </div>
         </div>
       </div>
@@ -245,7 +233,7 @@ include "koneksi.php";
     </h2>
     <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
       <div class="accordion-body">
-        <strong>This is the first item’s accordion body.</strong> It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+        <strong>This is the first item’s accordion body.</strong> It is shown by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth idting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
       </div>
     </div>
   </div>
@@ -257,7 +245,7 @@ include "koneksi.php";
     </h2>
     <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
       <div class="accordion-body">
-        <strong>This is the second item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+        <strong>This is the second item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth idting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
       </div>
     </div>
   </div>
@@ -269,11 +257,23 @@ include "koneksi.php";
     </h2>
     <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
       <div class="accordion-body">
-        <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth noting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
+        <strong>This is the third item’s accordion body.</strong> It is hidden by default, until the collapse plugin adds the appropriate classes that we use to style each element. These classes control the overall appearance, as well as the showing and hiding via CSS transitions. You can modify any of this with custom CSS or overriding our default variables. It’s also worth idting that just about any HTML can go within the <code>.accordion-body</code>, though the transition does limit overflow.
       </div>
     </div>
   </div>
 </div>
+  <!-- footer begin -->
+    <footer class="text-center p-5">
+      <div>
+        <a href="https://www.instagram.com/devleen__/"><i class="bi bi-instagram h2 text-dark"></i></a>
+        <a href="https://wa.me/085951626434"><i class="bi bi-whatsapp h2 text-dark"></i></a>
+        <a href="https://steamcommunity.com/profiles/76561199069585790/"><i class="bi bi-steam h2 text-dark"></i></a>
+      </div>
+      <div>
+        Tadeus Lin Enrico Devlen #2025
+      </div>
+    </footer>
+  <!-- footer end -->
 <script>
   document.getElementById("darkButton").onclick = function () {
       document.body.style.backgroundColor = "black";
@@ -310,10 +310,10 @@ window.addEventListener("load", function () {
 
     window.addEventListener("scroll", function () {
       if (window.scrollY > 300) {
-        backToTop.classList.remove("d-none");
+        backToTop.classList.remove("d-idne");
         backToTop.classList.add("d-flex", "justify-content-center", "align-items-center");
       } else {
-        backToTop.classList.add("d-none");
+        backToTop.classList.add("d-idne");
         backToTop.classList.remove("d-flex");
       }
     });
